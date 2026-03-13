@@ -269,11 +269,3 @@ This project was built to demonstrate:
 
 The codebase is structured so it can easily evolve into a full ecommerce
 frontend.
-
-------------------------------------------------------------------------
-
-# Author
-
-Kashif Ilyas\
-Full Stack Engineer\
-Next.js • Ecommerce Systems • Performance Optimization
