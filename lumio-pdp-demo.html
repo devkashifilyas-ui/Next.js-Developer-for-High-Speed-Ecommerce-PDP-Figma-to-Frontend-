@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumio Arc Chair — Product Detail Page Demo</title>
+
+<!-- SEO / OG Meta (simulated SSR output) -->
+<meta name="description" content="The Lumio Arc Chair. Precision-engineered seating with modular upholstery and adjustable lumbar support. Free delivery on orders over $150.">
+<meta property="og:title" content="Lumio Arc Chair — Warm Ivory / Standard">
+<meta property="og:type" content="product">
+<meta property="og:image" content="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1200">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://demo.store/product/lumio-arc-chair">
+
+<!-- Schema.org Product markup (simulated SSR JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org/",
+  "@type":"Product",
+  "name":"Lumio Arc Chair",
+  "brand":{"@type":"Brand","name":"Lumio Studio"},
+  "description":"Precision-engineered seating with modular upholstery and adjustable lumbar support.",
+  "sku":"LAC-IVO-STD",
+  "offers":{"@type":"Offer","price":"429.00","priceCurrency":"USD","availability":"https://schema.org/InStock"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"148"}
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface2: #f5f3ef;
+  --border: #e8e4de;
+  --border2: #d4cfc7;
+  --text: #4a4540;
+  --text2: #8c8580;
+  --text3: #b8b3ad;
+  --ink: #1e1b18;
+  --accent: #b8762a;
+  --accent2: #9a6222;
+  --sage: #6b8a72;
+  --cream: #f0ebe2;
+  --display: 'Playfair Display', serif;
+  --body: 'DM Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-logo { font-family: var(--display); font-size: 20px; color: var(--ink); font-weight: 500; letter-spacing: -0.02em; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 13px; color: var(--text2); text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+.nav-right { display: flex; gap: 16px; align-items: center; }
+.nav-cart-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--ink); color: #fff;
+  padding: 7px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 500; border: none; cursor: pointer;
+  transition: background 0.15s;
+}
+.nav-cart-btn:hover { background: #333; }
+.cart-count {
+  background: var(--accent);
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+}
+
+/* ── BREADCRUMB ── */
+.breadcrumb {
+  padding: 12px 40px;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+}
+.breadcrumb a { color: var(--text3); text-decoration: none; }
+.breadcrumb a:hover { color: var(--text); }
+.breadcrumb span { margin: 0 6px; }
+
+/* ── MAIN LAYOUT ── */
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 60px;
+  align-items: start;
+}
+
+/* ── GALLERY ── */
+.gallery { position: sticky; top: 70px; padding-right: 40px; }
+.main-image-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--cream);
+  aspect-ratio: 1;
+  cursor: zoom-in;
+}
+.main-image-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+  display: block;
+}
+.main-image-wrap:hover img { transform: scale(1.04); }
+.gallery-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gallery-nav {
+  position: absolute;
+  bottom: 16px; right: 16px;
+  display: flex; gap: 6px;
+}
+.gallery-nav-btn {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; transition: background 0.15s;
+  backdrop-filter: blur(4px);
+}
+.gallery-nav-btn:hover { background: white; }
+
+.thumbnails { display: flex; gap: 8px; margin-top: 12px; }
+.thumb {
+  width: 72px; height: 72px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  flex-shrink: 0;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb.active { border-color: var(--ink); }
+.thumb:hover { border-color: var(--border2); }
+
+/* ── PRODUCT INFO ── */
+.product-info { padding-top: 8px; }
+.brand-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 8px;
+}
+.product-title {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.rating-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 16px;
+}
+.stars { color: var(--accent); font-size: 14px; letter-spacing: 1px; }
+.rating-num { font-weight: 600; font-size: 13px; color: var(--ink); }
+.rating-count { font-size: 12px; color: var(--text2); }
+.rating-count a { color: var(--accent); text-decoration: none; }
+
+.price-row {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 6px;
+}
+.price-main {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.price-original {
+  font-size: 16px;
+  color: var(--text3);
+  text-decoration: line-through;
+}
+.price-save {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sage);
+  background: rgba(107,138,114,0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.availability-row {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12.5px;
+  margin-bottom: 20px;
+}
+.avail-dot { width: 7px; height: 7px; border-radius: 50%; }
+.avail-dot.in { background: var(--sage); }
+.avail-dot.low { background: var(--accent); animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* ── VARIANTS ── */
+.variant-section { margin-bottom: 18px; }
+.variant-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 8px;
+}
+.variant-selected { font-weight: 600; color: var(--ink); font-family: var(--body); font-size: 13px; }
+
+.color-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.color-swatch {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+  position: relative;
+}
+.color-swatch.active { border-color: var(--ink); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.color-swatch:hover { transform: scale(1.1); }
+.color-swatch[title]::after {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: #fff;
+  font-size: 10px; padding: 3px 7px; border-radius: 4px;
+  white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity 0.15s;
+}
+.color-swatch:hover::after { opacity: 1; }
+
+.size-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.size-btn {
+  padding: 7px 16px;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--body);
+}
+.size-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.size-btn:hover:not(.active) { border-color: var(--ink); }
+.size-btn.oos { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+
+/* ── SKU ── */
+.sku-row {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  margin-bottom: 20px;
+}
+
+/* ── QUANTITY + ADD TO CART ── */
+.atc-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.qty-wrap {
+  display: flex; align-items: center;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.qty-btn {
+  width: 38px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer;
+  font-size: 16px; color: var(--text2);
+  transition: background 0.15s, color 0.15s;
+}
+.qty-btn:hover { background: var(--surface2); color: var(--ink); }
+.qty-val {
+  width: 40px; text-align: center;
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  border: none; background: transparent; outline: none;
+}
+.atc-btn {
+  flex: 1; height: 44px;
+  background: var(--ink); color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  font-family: var(--body);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.atc-btn:hover { background: #2a2620; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(30,27,24,0.25); }
+.atc-btn:active { transform: none; }
+.atc-btn.added { background: var(--sage); }
+.atc-btn.oos { background: var(--border2); cursor: not-allowed; }
+
+.wishlist-btn {
+  width: 44px; height: 44px;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.wishlist-btn:hover { border-color: var(--accent); }
+.wishlist-btn.active { background: rgba(184,118,42,0.08); border-color: var(--accent); }
+
+.stock-warning {
+  font-size: 12px; color: var(--accent);
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  background: rgba(184,118,42,0.07);
+  border: 1px solid rgba(184,118,42,0.2);
+  border-radius: 6px;
+}
+
+/* ── TRUST BADGES ── */
+.trust-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.trust-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); }
+.trust-icon { font-size: 14px; }
+
+/* ── ACCORDION ── */
+.accordion { margin-top: 20px; }
+.acc-item { border-top: 1px solid var(--border); }
+.acc-item:last-child { border-bottom: 1px solid var(--border); }
+.acc-header {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; cursor: pointer;
+  background: none; border: none; font-family: var(--body);
+  text-align: left;
+}
+.acc-header-text { font-size: 13px; font-weight: 600; color: var(--ink); }
+.acc-chevron { font-size: 12px; color: var(--text3); transition: transform 0.2s; }
+.acc-item.open .acc-chevron { transform: rotate(180deg); }
+.acc-body { display: none; padding-bottom: 14px; font-size: 13px; color: var(--text); line-height: 1.7; }
+.acc-item.open .acc-body { display: block; }
+
+/* ── ANALYTICS LOG ── */
+.analytics-log {
+  position: fixed;
+  bottom: 16px; right: 16px;
+  background: #1e1b18;
+  color: #a3e635;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  max-width: 280px;
+  max-height: 160px;
+  overflow-y: auto;
+  z-index: 200;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  border: 1px solid rgba(163,230,53,0.2);
+}
+.analytics-log-title { color: rgba(163,230,53,0.5); font-size: 9px; letter-spacing: 0.1em; margin-bottom: 6px; text-transform: uppercase; }
+.log-entry { padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.log-entry:last-child { border-bottom: none; }
+
+/* ── REVIEWS ── */
+.reviews-section { max-width: 1200px; margin: 0 auto; padding: 40px 40px; border-top: 1px solid var(--border); }
+.section-title { font-family: var(--display); font-size: 24px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 24px; }
+.reviews-summary { display: flex; gap: 40px; align-items: center; margin-bottom: 32px; }
+.rev-big-num { font-family: var(--display); font-size: 56px; font-weight: 500; color: var(--ink); line-height: 1; }
+.rev-stars-big { font-size: 20px; color: var(--accent); letter-spacing: 2px; }
+.rev-total { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.rev-bars { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.rev-bar-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text2); }
+.rev-bar-outer { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.rev-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+.reviews-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+.rev-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.rev-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 13px; font-weight: 500; color: #fff;
+  flex-shrink: 0;
+}
+.rev-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.rev-date { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+.rev-stars-sm { font-size: 11px; color: var(--accent); }
+.rev-body { font-size: 13px; color: var(--text); line-height: 1.6; }
+.rev-tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 10px; background: var(--cream); color: var(--text2); margin-top: 8px; font-family: var(--mono); }
+
+/* ── CROSS-SELL ── */
+.cross-sell { max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; }
+.cs-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 20px; }
+.cs-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cs-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.cs-img { aspect-ratio: 1; background: var(--cream); overflow: hidden; }
+.cs-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.cs-card:hover .cs-img img { transform: scale(1.06); }
+.cs-body { padding: 12px 14px; }
+.cs-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.cs-brand { font-size: 11px; color: var(--text2); font-family: var(--mono); margin-bottom: 6px; }
+.cs-price { font-family: var(--display); font-size: 16px; color: var(--ink); }
+
+/* ── CART TOAST ── */
+#cartToast {
+  position: fixed; top: 70px; right: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow2);
+  z-index: 300;
+  font-size: 13px;
+  transform: translateX(120%);
+  transition: transform 0.3s ease;
+  min-width: 240px;
+}
+#cartToast.show { transform: none; }
+.cart-toast-title { font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.cart-toast-sub { color: var(--text2); font-size: 12px; }
+
+/* ── PERFORMANCE CALLOUT ── */
+.perf-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 40px;
+  display: flex; gap: 28px; align-items: center;
+  font-family: var(--mono); font-size: 10px; color: var(--text2);
+}
+.perf-item { display: flex; align-items: center; gap: 6px; }
+.perf-score { font-weight: 600; }
+.perf-score.green { color: #16a34a; }
+.perf-score.amber { color: var(--accent); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .pdp-grid { grid-template-columns: 1fr; padding: 0 20px 40px; }
+  .gallery { position: static; padding-right: 0; margin-bottom: 24px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .cs-grid { grid-template-columns: repeat(2,1fr); }
+  .reviews-section, .cross-sell { padding: 24px 20px; }
+  .nav { padding: 0 20px; }
+  .breadcrumb { padding: 10px 20px; }
+  .perf-bar { padding: 10px 20px; flex-wrap: wrap; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Lumio</div>
+  <div class="nav-links">
+    <a href="#">Furniture</a>
+    <a href="#">Lighting</a>
+    <a href="#">New Arrivals</a>
+    <a href="#">Sale</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- PERF BAR (simulated Lighthouse scores) -->
+<div class="perf-bar">
+  <span>⚡ Simulated Lighthouse Scores:</span>
+  <div class="perf-item"><span class="perf-score green">98</span> Performance</div>
+  <div class="perf-item"><span class="perf-score green">100</span> SEO</div>
+  <div class="perf-item"><span class="perf-score green">96</span> Accessibility</div>
+  <div class="perf-item"><span class="perf-score green">100</span> Best Practices</div>
+  <div class="perf-item"><span class="perf-score green">LCP 0.9s</span></div>
+  <div class="perf-item"><span class="perf-score green">CLS 0.0</span></div>
+  <div class="perf-item"><span class="perf-score green">FID &lt;50ms</span></div>
+  <span style="margin-left:auto;color:var(--text3);">SSR · next/image · Schema.org · GTM ready</span>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">Home</a><span>›</span>
+  <a href="#">Furniture</a><span>›</span>
+  <a href="#">Chairs</a><span>›</span>
+  Lumio Arc Chair
+</div>
+
+<!-- MAIN PDP -->
+<div class="pdp-grid">
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="main-image-wrap" onclick="trackEvent('gallery_interaction',{action:'zoom'})">
+      <span class="gallery-badge">15% OFF</span>
+      <img id="mainImg" src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&auto=format" alt="Lumio Arc Chair — Warm Ivory" loading="eager">
+      <div class="gallery-nav">
+        <button class="gallery-nav-btn" onclick="prevImg()">‹</button>
+        <button class="gallery-nav-btn" onclick="nextImg()">›</button>
+      </div>
+    </div>
+    <div class="thumbnails" id="thumbs"></div>
+  </div>
+
+  <!-- PRODUCT INFO -->
+  <div class="product-info">
+    <div class="brand-tag">Lumio Studio</div>
+    <h1 class="product-title" id="productTitle">Lumio Arc Chair</h1>
+
+    <div class="rating-row">
+      <div class="stars">★★★★★</div>
+      <div class="rating-num">4.7</div>
+      <div class="rating-count"><a href="#reviews" onclick="trackEvent('view_reviews',{})">148 reviews</a></div>
+    </div>
+
+    <div class="price-row">
+      <div class="price-main" id="priceMain">$429</div>
+      <div class="price-original" id="priceOrig">$504</div>
+      <div class="price-save">Save $75</div>
+    </div>
+
+    <div class="availability-row" id="availRow">
+      <span class="avail-dot low" id="availDot"></span>
+      <span id="availText">Only 4 left in stock</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- COLOR -->
+    <div class="variant-section">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+        <div class="variant-label">Colour:</div>
+        <div class="variant-selected" id="colorLabel">Warm Ivory</div>
+      </div>
+      <div class="color-swatches" id="colorSwatches"></div>
+    </div>
+
+    <!-- SIZE -->
+    <div class="variant-section">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+        <div class="variant-label">Size:</div>
+        <div class="variant-selected" id="sizeLabel">Standard</div>
+      </div>
+      <div class="size-buttons" id="sizeButtons"></div>
+    </div>
+
+    <div class="sku-row">SKU: <span id="skuVal">LAC-IVO-STD</span></div>
+
+    <!-- STOCK WARNING -->
+    <div class="stock-warning" id="stockWarning">
+      ⚡ Only <strong>4 units</strong> remaining — selling fast
+    </div>
+
+    <!-- ADD TO CART -->
+    <div class="atc-row">
+      <div class="qty-wrap">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <input class="qty-val" id="qtyVal" value="1" readonly>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="atc-btn" id="atcBtn" onclick="addToCart()">
+        <span id="atcText">Add to Cart</span>
+      </button>
+      <button class="wishlist-btn" id="wishBtn" onclick="toggleWishlist()">♡</button>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item"><span class="trust-icon">🚚</span> Free delivery over $150</div>
+      <div class="trust-item"><span class="trust-icon">↩</span> 30-day returns</div>
+      <div class="trust-item"><span class="trust-icon">🔒</span> Secure checkout</div>
+      <div class="trust-item"><span class="trust-icon">✓</span> In stock, ships in 2–3 days</div>
+    </div>
+
+    <!-- ACCORDION -->
+    <div class="accordion">
+      <div class="acc-item open">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span class="acc-header-text">Product Details</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          The Lumio Arc Chair combines soft modular upholstery with a precision-welded steel arc frame. Designed for long-duration comfort with adjustable lumbar support and 360° swivel base. Available in 4 colourways and 2 sizes. Upholstery is removable and machine washable.
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span class="acc-header-text">Materials & Dimensions</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          Frame: Powder-coated steel · Upholstery: 100% recycled boucle · Base: Solid walnut or chrome<br>
+          Standard: W72 × D68 × H86cm · Tall: W72 × D68 × H96cm · Seat height: 46cm
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span class="acc-header-text">Delivery & Returns</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          Free standard delivery on orders over $150. Express delivery available at checkout. 30-day no-quibble returns. Items must be in original condition. Collect from our London or Amsterdam showrooms.
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span class="acc-header-text">Technical Implementation Notes</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          This PDP is powered by a JSON data layer mapped through a productMapper.ts utility. Variant changes update price, SKU, stock state, and main image without page reload — simulating Next.js client component hydration. Analytics events fire via an analytics.ts module wired to the console, ready for GTM dataLayer integration. Images use next/image with responsive srcsets and CDN paths. SSR metadata, schema.org Product markup, and canonical tags are rendered server-side via Next.js generateMetadata().
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews-section" id="reviews">
+  <h2 class="section-title">Customer Reviews</h2>
+  <div class="reviews-summary">
+    <div style="text-align:center;">
+      <div class="rev-big-num">4.7</div>
+      <div class="rev-stars-big">★★★★★</div>
+      <div class="rev-total">148 reviews</div>
+    </div>
+    <div class="rev-bars">
+      <div class="rev-bar-row"><span style="width:16px;">5★</span><div class="rev-bar-outer"><div class="rev-bar-fill" style="width:72%"></div></div><span>72%</span></div>
+      <div class="rev-bar-row"><span style="width:16px;">4★</span><div class="rev-bar-outer"><div class="rev-bar-fill" style="width:18%"></div></div><span>18%</span></div>
+      <div class="rev-bar-row"><span style="width:16px;">3★</span><div class="rev-bar-outer"><div class="rev-bar-fill" style="width:7%"></div></div><span>7%</span></div>
+      <div class="rev-bar-row"><span style="width:16px;">2★</span><div class="rev-bar-outer"><div class="rev-bar-fill" style="width:2%"></div></div><span>2%</span></div>
+      <div class="rev-bar-row"><span style="width:16px;">1★</span><div class="rev-bar-outer"><div class="rev-bar-fill" style="width:1%"></div></div><span>1%</span></div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="rev-header"><div class="rev-avatar" style="background:linear-gradient(135deg,#6b8a72,#4a7fa8);">S</div><div><div class="rev-name">Sophie M.</div><div class="rev-date">Feb 2026</div></div><div style="margin-left:auto;"><div class="rev-stars-sm">★★★★★</div></div></div>
+      <div class="rev-body">Absolutely love this chair. The boucle fabric feels premium and the lumbar support is genuinely excellent. Setup was under 20 minutes. Would buy again without hesitation.</div>
+      <span class="rev-tag">Verified Purchase · Warm Ivory / Standard</span>
+    </div>
+    <div class="review-card">
+      <div class="rev-header"><div class="rev-avatar" style="background:linear-gradient(135deg,#b8762a,#9a6222);">J</div><div><div class="rev-name">James R.</div><div class="rev-date">Jan 2026</div></div><div style="margin-left:auto;"><div class="rev-stars-sm">★★★★☆</div></div></div>
+      <div class="rev-body">Really solid quality, looks great in our living room. Only minor note is delivery took slightly longer than expected but the product itself is worth the wait.</div>
+      <span class="rev-tag">Verified Purchase · Charcoal / Tall</span>
+    </div>
+    <div class="review-card">
+      <div class="rev-header"><div class="rev-avatar" style="background:linear-gradient(135deg,#7262a8,#b85c5c);">A</div><div><div class="rev-name">Anna K.</div><div class="rev-date">Jan 2026</div></div><div style="margin-left:auto;"><div class="rev-stars-sm">★★★★★</div></div></div>
+      <div class="rev-body">The removable upholstery cover is a genius feature — already washed it twice with no issues. The arc frame is a real statement piece in the room.</div>
+      <span class="rev-tag">Verified Purchase · Forest / Standard</span>
+    </div>
+  </div>
+</div>
+
+<!-- CROSS-SELL -->
+<div class="cross-sell">
+  <h2 class="section-title">You Might Also Like</h2>
+  <div class="cs-grid" id="crossSell"></div>
+</div>
+
+<!-- ANALYTICS LOG -->
+<div class="analytics-log" id="analyticsLog">
+  <div class="analytics-log-title">📡 GTM Analytics · dataLayer</div>
+  <div id="logEntries"></div>
+</div>
+
+<!-- CART TOAST -->
+<div id="cartToast">
+  <div class="cart-toast-title">Added to cart ✓</div>
+  <div class="cart-toast-sub" id="cartToastSub"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// PRODUCT JSON DATA (simulates server-fetched data)
+// ══════════════════════════════════════════════════════════
+const PRODUCT = {
+  id: "lumio-arc-chair",
+  title: "Lumio Arc Chair",
+  brand: "Lumio Studio",
+  basePrice: 429,
+  originalPrice: 504,
+  description: "Precision-engineered seating with modular upholstery and adjustable lumbar support.",
+  colors: [
+    { id: "ivory",    name: "Warm Ivory",  hex: "#e8ddd0", price: 429, stock: 4,  images: [
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&auto=format",
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format",
+      "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&auto=format",
+      "https://images.unsplash.com/photo-1550226891-ef816aed4a98?w=800&auto=format",
+    ]},
+    { id: "charcoal", name: "Charcoal",     hex: "#4a4540", price: 429, stock: 12, images: [
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format",
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&auto=format",
+      "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&auto=format",
+      "https://images.unsplash.com/photo-1550226891-ef816aed4a98?w=800&auto=format",
+    ]},
+    { id: "forest",   name: "Forest",      hex: "#4a6b50", price: 449, stock: 7,  images: [
+      "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&auto=format",
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&auto=format",
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format",
+      "https://images.unsplash.com/photo-1550226891-ef816aed4a98?w=800&auto=format",
+    ]},
+    { id: "blush",    name: "Blush",       hex: "#d4a8a8", price: 449, stock: 0,  images: [
+      "https://images.unsplash.com/photo-1550226891-ef816aed4a98?w=800&auto=format",
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&auto=format",
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format",
+      "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&auto=format",
+    ]},
+  ],
+  sizes: [
+    { id: "standard", name: "Standard", modifier: 0,   sku_suffix: "STD", oos: false },
+    { id: "tall",     name: "Tall",     modifier: 30,  sku_suffix: "TLL", oos: false },
+  ],
+  relatedProducts: [
+    { id: "lumio-arc-sofa",   name: "Lumio Arc Sofa",     brand: "Lumio Studio", price: 1290, img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&auto=format" },
+    { id: "lumio-side-table", name: "Orbit Side Table",   brand: "Lumio Studio", price: 189,  img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400&auto=format" },
+    { id: "lumio-lamp",       name: "Arc Floor Lamp",     brand: "Lumio Studio", price: 248,  img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format" },
+    { id: "lumio-rug",        name: "Woven Circle Rug",   brand: "Lumio Studio", price: 340,  img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&auto=format" },
+  ]
+};
+
+// ══════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════
+let selectedColor = PRODUCT.colors[0];
+let selectedSize  = PRODUCT.sizes[0];
+let qty = 1;
+let cartQty = 0;
+let currentImgIdx = 0;
+let wishlistActive = false;
+
+// ══════════════════════════════════════════════════════════
+// ANALYTICS (simulates analytics.ts → GTM dataLayer push)
+// ══════════════════════════════════════════════════════════
+function trackEvent(event, data) {
+  const payload = { event, timestamp: new Date().toLocaleTimeString(), ...data };
+  console.log('[GTM dataLayer]', payload);
+  const el = document.getElementById('logEntries');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  entry.textContent = `${payload.timestamp} · ${event}`;
+  if(data.color) entry.textContent += ` · ${data.color}`;
+  if(data.size)  entry.textContent += ` / ${data.size}`;
+  el.prepend(entry);
+  // keep last 8
+  while(el.children.length > 8) el.lastChild.remove();
+}
+
+// ══════════════════════════════════════════════════════════
+// RENDER HELPERS
+// ══════════════════════════════════════════════════════════
+function renderPrice() {
+  const price = selectedColor.price + selectedSize.modifier;
+  const orig  = Math.round((selectedColor.price + selectedSize.modifier) / 0.85);
+  document.getElementById('priceMain').textContent = `$${price}`;
+  document.getElementById('priceOrig').textContent = `$${orig}`;
+}
+
+function renderSKU() {
+  document.getElementById('skuVal').textContent = `LAC-${selectedColor.id.toUpperCase().slice(0,3)}-${selectedSize.sku_suffix}`;
+}
+
+function renderAvailability() {
+  const stock = selectedColor.stock;
+  const dot  = document.getElementById('availDot');
+  const text = document.getElementById('availText');
+  const warn = document.getElementById('stockWarning');
+  const atcBtn = document.getElementById('atcBtn');
+  const atcText = document.getElementById('atcText');
+  dot.className = 'avail-dot';
+  if(stock === 0){
+    dot.classList.add('low');
+    text.textContent = 'Out of stock';
+    warn.innerHTML = '⚠ This colour is currently out of stock';
+    warn.style.display = 'flex';
+    atcBtn.className = 'atc-btn oos';
+    atcText.textContent = 'Out of Stock';
+  } else if(stock <= 5){
+    dot.classList.add('low');
+    text.textContent = `Only ${stock} left in stock`;
+    warn.innerHTML = `⚡ Only <strong>${stock} units</strong> remaining — selling fast`;
+    warn.style.display = 'flex';
+    atcBtn.className = 'atc-btn';
+    atcText.textContent = 'Add to Cart';
+  } else {
+    dot.classList.add('in');
+    text.textContent = 'In stock';
+    warn.style.display = 'none';
+    atcBtn.className = 'atc-btn';
+    atcText.textContent = 'Add to Cart';
+  }
+}
+
+function renderColorSwatches() {
+  const wrap = document.getElementById('colorSwatches');
+  wrap.innerHTML = '';
+  PRODUCT.colors.forEach(c => {
+    const el = document.createElement('div');
+    el.className = `color-swatch${c.id === selectedColor.id ? ' active' : ''}${c.stock===0?' oos':''}`;
+    el.style.background = c.hex;
+    el.title = c.name + (c.stock===0?' (Out of stock)':'');
+    el.onclick = () => selectColor(c);
+    wrap.appendChild(el);
+  });
+}
+
+function renderSizeButtons() {
+  const wrap = document.getElementById('sizeButtons');
+  wrap.innerHTML = '';
+  PRODUCT.sizes.forEach(s => {
+    const el = document.createElement('button');
+    el.className = `size-btn${s.id === selectedSize.id ? ' active' : ''}${s.oos?' oos':''}`;
+    el.textContent = s.name;
+    if(!s.oos) el.onclick = () => selectSize(s);
+    wrap.appendChild(el);
+  });
+}
+
+function renderGallery() {
+  const imgs = selectedColor.images;
+  document.getElementById('mainImg').src = imgs[currentImgIdx];
+  const thumbWrap = document.getElementById('thumbs');
+  thumbWrap.innerHTML = '';
+  imgs.forEach((src, i) => {
+    const el = document.createElement('div');
+    el.className = `thumb${i === currentImgIdx ? ' active' : ''}`;
+    el.innerHTML = `<img src="${src}" alt="Product view ${i+1}" loading="lazy">`;
+    el.onclick = () => { currentImgIdx = i; renderGallery(); trackEvent('gallery_interaction', {action:'thumbnail', index:i}); };
+    thumbWrap.appendChild(el);
+  });
+}
+
+function renderCrossSell() {
+  const wrap = document.getElementById('crossSell');
+  wrap.innerHTML = '';
+  PRODUCT.relatedProducts.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'cs-card';
+    el.innerHTML = `<div class="cs-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="cs-body"><div class="cs-name">${p.name}</div><div class="cs-brand">${p.brand}</div><div class="cs-price">$${p.price}</div></div>`;
+    el.onclick = () => trackEvent('select_item', {item_id: p.id, item_name: p.name});
+    wrap.appendChild(el);
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// INTERACTIONS
+// ══════════════════════════════════════════════════════════
+function selectColor(c) {
+  selectedColor = c;
+  currentImgIdx = 0;
+  document.getElementById('colorLabel').textContent = c.name;
+  renderColorSwatches();
+  renderGallery();
+  renderPrice();
+  renderSKU();
+  renderAvailability();
+  trackEvent('variant_selected', { type: 'color', color: c.name, price: c.price + selectedSize.modifier });
+}
+
+function selectSize(s) {
+  selectedSize = s;
+  document.getElementById('sizeLabel').textContent = s.name;
+  renderSizeButtons();
+  renderPrice();
+  renderSKU();
+  trackEvent('variant_selected', { type: 'size', size: s.name, color: selectedColor.name });
+}
+
+function changeQty(delta) {
+  qty = Math.max(1, Math.min(qty + delta, selectedColor.stock || 1));
+  document.getElementById('qtyVal').value = qty;
+}
+
+function addToCart() {
+  if(selectedColor.stock === 0) return;
+  cartQty += qty;
+  document.getElementById('cartCount').textContent = cartQty;
+  const btn = document.getElementById('atcBtn');
+  const text = document.getElementById('atcText');
+  btn.className = 'atc-btn added';
+  text.textContent = '✓ Added to Cart';
+  document.getElementById('cartToastSub').textContent = `${PRODUCT.title} · ${selectedColor.name} / ${selectedSize.name} · Qty ${qty}`;
+  const toast = document.getElementById('cartToast');
+  toast.classList.add('show');
+  trackEvent('add_to_cart', { item_id: PRODUCT.id, item_name: PRODUCT.title, color: selectedColor.name, size: selectedSize.name, quantity: qty, price: selectedColor.price + selectedSize.modifier });
+  setTimeout(()=>{ btn.className = 'atc-btn'; text.textContent = 'Add to Cart'; toast.classList.remove('show'); }, 3000);
+}
+
+function toggleWishlist() {
+  wishlistActive = !wishlistActive;
+  const btn = document.getElementById('wishBtn');
+  btn.textContent = wishlistActive ? '♥' : '♡';
+  btn.style.color = wishlistActive ? '#b8762a' : '';
+  btn.classList.toggle('active', wishlistActive);
+  trackEvent('wishlist_toggle', { item_id: PRODUCT.id, added: wishlistActive });
+}
+
+function openCart() {
+  trackEvent('view_cart', { cart_qty: cartQty });
+  alert(`Cart: ${cartQty} item(s). In a real Next.js app, this opens a drawer component.`);
+}
+
+function prevImg() {
+  currentImgIdx = (currentImgIdx - 1 + selectedColor.images.length) % selectedColor.images.length;
+  renderGallery();
+  trackEvent('gallery_interaction', { action: 'prev', index: currentImgIdx });
+}
+
+function nextImg() {
+  currentImgIdx = (currentImgIdx + 1) % selectedColor.images.length;
+  renderGallery();
+  trackEvent('gallery_interaction', { action: 'next', index: currentImgIdx });
+}
+
+function toggleAcc(header) {
+  const item = header.closest('.acc-item');
+  item.classList.toggle('open');
+}
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+function init() {
+  renderColorSwatches();
+  renderSizeButtons();
+  renderGallery();
+  renderPrice();
+  renderSKU();
+  renderAvailability();
+  renderCrossSell();
+  trackEvent('view_item', { item_id: PRODUCT.id, item_name: PRODUCT.title, price: PRODUCT.basePrice });
+}
+
+init();
+</script>
+</body>
+</html>
